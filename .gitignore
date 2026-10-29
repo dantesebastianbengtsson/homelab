@@ -1,0 +1,5 @@
+config/ 
+cache/
+metadata/
+*.bak*
+undo-*.sh
