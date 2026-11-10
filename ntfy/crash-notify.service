@@ -1,0 +1,10 @@
+[Unit]
+Description=Skickar ntfy-notis när en container kraschar
+
+[Service]
+ExecStart=/home/dsebb/homelab/ntfy/crash-notify.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
