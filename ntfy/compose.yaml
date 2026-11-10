@@ -1,0 +1,16 @@
+services:
+  ntfy:
+    image: binwiederhier/ntfy
+    container_name: ntfy
+    command: serve
+    user: 1000:1000
+    ports:
+      - 8090:80
+    volumes:
+      - ./cache:/var/cache/ntfy
+    environment:
+      - TZ=Europe/Stockholm
+      - NTFY_BASE_URL=http://100.127.23.14:8090
+      - NTFY_CACHE_FILE=/var/cache/ntfy/cache.db
+      - NTFY_UPSTREAM_BASE_URL=https://ntfy.sh
+    restart: unless-stopped
