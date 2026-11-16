@@ -3,3 +3,4 @@ cache/
 metadata/
 *.bak*
 undo-*.sh
+ntfy/crashes/

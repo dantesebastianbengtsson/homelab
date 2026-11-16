@@ -1,0 +1,5 @@
+services:
+  krasch:
+    image: alpine
+    container_name: krasch-test
+    command: sh -c 'echo hej fran krasch-test; exit 1'

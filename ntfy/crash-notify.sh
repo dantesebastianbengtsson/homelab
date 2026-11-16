@@ -7,5 +7,6 @@ while read -r name code; do
   if [ "$code" = 0 ] || [ "$code" = 143 ]; then
     continue
   fi
-  curl -s -d "$name kraschade (exit $code)" http://localhost:8090/homelab_alerts > /dev/null
+  report=$(~/homelab/ntfy/crash-collect.sh "$name" "$code")
+  curl -s -d "$name kraschade (exit $code). Rapport: $report" http://localhost:8090/homelab_alerts > /dev/null
 done
