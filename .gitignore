@@ -4,3 +4,5 @@ metadata/
 *.bak*
 undo-*.sh
 ntfy/crashes/
+llm/api-key
+.venv/
