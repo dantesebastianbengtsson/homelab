@@ -1,0 +1,6 @@
+[Unit]
+Description=Rullar ut master i ~/homelab (GitOps)
+
+[Service]
+Type=oneshot
+ExecStart=/home/dsebb/homelab/deploy/auto-deploy.sh

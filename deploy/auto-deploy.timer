@@ -1,0 +1,9 @@
+[Unit]
+Description=Kör auto-deploy varje minut
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+
+[Install]
+WantedBy=timers.target
