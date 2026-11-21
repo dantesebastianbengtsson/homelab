@@ -6,7 +6,22 @@ ntfy=http://localhost:8090/homelab_alerts
 failed=~/.cache/auto-deploy-failed   # commit som inte gick att rulla ut, så att notisen bara kommer en gång
 cd ~/homelab || exit 1
 
-git fetch -q origin || exit 0   # inget nät, nästa minut försöker igen
+git fetch -q --prune origin || exit 0   # inget nät, nästa minut försöker igen. --prune glömmer branches borttagna på GitHub
+
+# Städa: branch som är mergad och borttagen på GitHub -> ta bort dess worktree och lokala branch.
+# Rör aldrig en branch som inte är mergad eller en worktree med ocommittade ändringar.
+# ponytail: kräver att branchen pushats med -u (då blir den [gone]), engångsbranches som följer origin/master städas för hand
+git for-each-ref --format="%(refname:short) %(upstream:track)" refs/heads | while read -r b track; do
+  [ "$track" = "[gone]" ] || continue
+  git merge-base --is-ancestor "$b" origin/master || continue
+  wt=$(git worktree list --porcelain | awk -v ref="branch refs/heads/$b" '/^worktree /{w=$2} $0==ref{print w}')
+  if [ -n "$wt" ]; then
+    [ -z "$(git -C "$wt" status --porcelain)" ] || continue
+    git worktree remove "$wt" || continue
+  fi
+  git branch -q -D "$b" && curl -s -d "Städat: $b${wt:+ och $wt}" "$ntfy" > /dev/null
+done
+
 old=$(git rev-parse HEAD)
 new=$(git rev-parse origin/master)
 [ "$old" = "$new" ] && exit 0
