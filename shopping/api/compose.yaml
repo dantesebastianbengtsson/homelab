@@ -1,0 +1,16 @@
+# ponytail: server.py läses in vid start, auto-deploy startar bara om vid ändrad compose-fil. Ändrat server.py -> docker compose restart här
+services:
+  shopping-api:
+    image: python:3.13-alpine
+    container_name: shopping-api
+    command: python /app/server.py
+    user: 1000:1000
+    volumes:
+      - ./server.py:/app/server.py:ro
+      - ..:/shopping:ro
+    ports:
+      - 127.0.0.1:8095:8095   # bara lokalt, tailscale serve sköter HTTPS mot tailnet
+    environment:
+      - TZ=Europe/Stockholm
+      - ALLOW_ORIGIN=*
+    restart: unless-stopped
