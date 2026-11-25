@@ -1,0 +1,2 @@
+# En vara per rad: Prisjakt-länk, målpris i kr, vänta till (ÅÅÅÅ-MM-DD, eller - om ingen dag), namn
+https://www.prisjakt.nu/produkt.php?p=1187727 950 2026-11-27 YSL La Nuit de L'Homme EdT 200 ml

@@ -1,0 +1,9 @@
+[Unit]
+Description=Kollar priserna i shopping/watch.txt varje morgon
+
+[Timer]
+OnCalendar=*-*-* 08:57
+Persistent=true
+
+[Install]
+WantedBy=timers.target
