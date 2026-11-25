@@ -1,0 +1,6 @@
+[Unit]
+Description=Prisbevakning på Prisjakt med notis via ntfy
+
+[Service]
+Type=oneshot
+ExecStart=/home/dsebb/homelab/shopping/price-check.sh
