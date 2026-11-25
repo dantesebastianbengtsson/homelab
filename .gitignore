@@ -6,3 +6,4 @@ undo-*.sh
 ntfy/crashes/
 llm/api-key
 .venv/
+shopping/data/
