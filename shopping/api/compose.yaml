@@ -5,6 +5,7 @@ services:
     container_name: shopping-api
     command: python /app/server.py
     user: 1000:1000
+    init: true
     volumes:
       - ./server.py:/app/server.py:ro
       - ..:/shopping:ro
