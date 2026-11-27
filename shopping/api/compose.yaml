@@ -12,5 +12,5 @@ services:
       - 127.0.0.1:8095:8095   # bara lokalt, tailscale serve sköter HTTPS mot tailnet
     environment:
       - TZ=Europe/Stockholm
-      - ALLOW_ORIGIN=*
+      - ALLOW_ORIGIN=https://prisbevakning.vercel.app
     restart: unless-stopped
