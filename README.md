@@ -5,12 +5,12 @@ Allt som körs finns i det här repot, och servern rullar själv ut det som ligg
 
 ## Vad som körs
 
-| Tjänst | Port | Vad den gör |
-|---|---|---|
-| Jellyfin | 8096 | Filmer och serier, omkodning på GPU:n med NVENC |
-| Audiobookshelf | 13378 | Ljudböcker |
-| ntfy | 8090 | Självhostade push-notiser till mobilen |
-| krasch-test | ingen | En container som dör med flit, för att testa kedjan nedan |
+| Tjänst | Vad den gör |
+|---|---|
+| Jellyfin | Filmer och serier, omkodning på GPU:n med NVENC |
+| Audiobookshelf | Ljudböcker |
+| ntfy | Självhostade push-notiser till mobilen |
+| krasch-test | En container som dör med flit, för att testa kedjan nedan |
 
 Utanför hemmet når jag servern via Tailscale.
 
