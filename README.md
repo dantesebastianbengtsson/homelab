@@ -1,7 +1,8 @@
 # homelab
 
-Min hemmaserver: en Ubuntu-maskin med en GTX 1080 som kör mina tjänster i Docker.
-Allt som körs finns i det här repot, och servern rullar själv ut det som ligger på `master`.
+Hemmaserver med Docker. Kraschar en container skriver Claude en diagnos och en fix som en PR, och när jag mergar rullar servern ut den. Jag godkänner allt, AI:n föreslår bara.
+
+Den 27 november dog en container utan en enda loggrad, och på under en minut låg orsaken och en fix på en rad som PR ([se nedan](#första-riktiga-kraschen)).
 
 ## Vad som körs
 
