@@ -11,6 +11,7 @@ Allt som körs finns i det här repot, och servern rullar själv ut det som ligg
 | Audiobookshelf | Ljudböcker |
 | ntfy | Självhostade push-notiser till mobilen |
 | krasch-test | En container som dör med flit, för att testa kedjan nedan |
+| Prisbevakning (pågår) | Kollar priser på Prisjakt varje morgon och skickar en notis när en vara når mitt målpris |
 
 Utanför hemmet når jag servern via Tailscale.
 
@@ -31,12 +32,31 @@ container dör
 
 Det enda jag gör för hand är att merga. Claude får aldrig ändra något som körs, bara föreslå.
 
+### Första riktiga kraschen
+
+Den 27 november dog `shopping-api` med exitkod 137 och en helt tom logg. Diagnosen i [PR #11](https://github.com/dantesebastianbengtsson/homelab/pull/11) var att Python körs som PID 1 utan någon hanterare för SIGTERM. Vid en omstart ignoreras signalen, Docker väntar i tio sekunder och skickar sedan SIGKILL. Fixen var en rad i compose-filen, `init: true`.
+
+Modellen såg också att containern saknar minnesgräns. Den ändrade inte det, utan skrev det i diagnosen. Det är regeln nedan som gör det.
+
+## Besluten
+
+**Ingen godkännandeknapp.** Planen var först en knapp i notisen som mergar och startar om. Men att merga i GitHub-appen var redan två tryck. Det som saknades var att få ut ändringen på servern, så servern hämtar `master` själv varje minut i stället. Inloggningen på GitHub blir godkännandet, och ntfy har ingen inloggning.
+
+**Spärrar innan Claude anropas.** En container som redan har en öppen PR hoppas över, annars ger en krasch i loop en ny PR varje varv. Varje container får högst ett anrop i timmen, för kostnadens skull. Ingen PR skapas om fixen innehåller något som maskats bort, eller om den inte ändrar något.
+
+**Claude ändrar bara det som orsakar felet.** I första testet rättade modellen ett stavfel, men tog samtidigt bort `exit 1` som stod där med flit. Prompten fick regeln att bara ändra det loggen pekar på och nämna resten i diagnosen.
+
+**Worktree i stället för branchbyte.** Containrarna läser sina filer direkt från `~/homelab`. Ett branchbyte där skulle ändra filerna under tjänster som är igång, så varje PR byggs i en egen worktree.
+
+**API-nyckel, inte federation.** Servern har ingen identitetsleverantör att federera mot, så nyckeln ligger i en fil utanför git som bara min användare kan läsa. I Azure eller AWS hade jag använt workload identity federation.
+
 ## Mapparna
 
 - `jellyfin/`, `audiobookshelf/`, `ntfy/`, `krasch-test/`: en compose-fil per tjänst.
 - `ntfy/crash-notify.sh` och `crash-collect.sh`: lyssnar på `docker events` och samlar ihop kraschrapporten. Körs som en systemd-tjänst.
 - `llm/suggest-fix.py`: maskerar lösenord och nycklar och frågar Claude. `llm/crash-pr.sh` gör PR av svaret.
 - `deploy/`: `auto-deploy.sh` och en systemd-timer som kör den varje minut.
+- `shopping/`: prisbevakningen. `price-check.sh` och en timer, plus ett litet API och en sida som visar prishistoriken. Inte klar.
 
 ## Så jobbar jag i repot
 
